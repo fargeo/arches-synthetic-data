@@ -1,9 +1,9 @@
 
 module.exports = {
   input: {
-    path: "./synthetic_data/src", // only files in this directory are considered for extraction
+    path: "./arches_synthetic_data/src", // only files in this directory are considered for extraction
     include: ["**/*.vue", "**/*.ts"], // glob patterns to select files for extraction
-    exclude: [], // glob patterns to exclude files from extraction
+    exclude: ["**/*.spec.ts"], // glob patterns to exclude files from extraction
     jsExtractorOpts: [ // custom extractor keyword. default empty.
       {
         keyword: "__", // only extractor default keyword such as $gettext,use keyword to custom
@@ -32,7 +32,7 @@ module.exports = {
     compileTemplate: false, // do not compile <template> tag when its lang is not html
   },
   output: {
-    path: "./synthetic_data/locale", // output path of all created files
+    path: "./arches_synthetic_data/locale", // output path of all created files
     potPath: "./messages.pot", // relative to output.path, so by default "./src/language/messages.pot"
     jsonPath: "./", // relative to output.path, so by default "./src/language/translations.json"
     locales: ["en"],

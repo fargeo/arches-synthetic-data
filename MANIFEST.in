@@ -1,1 +1,1 @@
-graft *
+exclude arches_synthetic_data/settings_local.py

@@ -6,7 +6,7 @@ repos:
       - id: check-hooks-apply
 
   - repo: https://github.com/psf/black
-    rev: 24.4.2
+    rev: 26.3.1
     hooks:
       - id: black
         args: [--quiet]
@@ -18,12 +18,12 @@ repos:
         name: prettier
         entry: npm run prettier:fix
         language: system
-        files: synthetic_data/src
+        files: arches_synthetic_data/src
       - id: eslint
         name: eslint
         entry: npm run eslint:fix
         language: system
-        files: synthetic_data/src
+        files: arches_synthetic_data/src
       - id: typescript
         name: typescript
         entry: bash -c 'npm run ts:check'

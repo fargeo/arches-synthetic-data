@@ -1,6 +1,6 @@
 [run]
 source =
-    synthetic_data/
+    arches_synthetic_data/
 
 omit =
     */python?.?/*

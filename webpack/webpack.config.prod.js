@@ -1,7 +1,6 @@
 /* eslint-disable */
 
 const Path = require('path');
-const TerserPlugin = require("terser-webpack-plugin");
 const Webpack = require('webpack');
 const { merge } = require('webpack-merge');
 
@@ -14,20 +13,18 @@ module.exports = () => {
                 mode: 'production',
                 devtool: false,
                 bail: true,
-                parallelism: 1,
                 optimization: {
-                    minimizer: [
-                        new TerserPlugin({
-                            parallel: 3,
-                            terserOptions: {
-                                mangle: { keep_fnames: true },
+                    minimize: true,
+                    minimizeOptions: {
+                        javascript: {
+                            compress: {
+                                drop_console: true,
                             },
-                        }),
-                    ],
-                },
-                output: {
-                    filename: Path.join('js', '[name].[chunkhash:8].js'),
-                    chunkFilename: Path.join('js', '[name].[chunkhash:8].chunk.js'),
+                            mangle: true,
+                            keep_classnames: true,
+                            keep_fnames: true,
+                        },
+                    },
                 },
                 plugins: [
                     new Webpack.DefinePlugin({
